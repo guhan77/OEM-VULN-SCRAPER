@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OEM Vuln Watch — Critical/High Severity Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◈</span>
+    <div>
+      <h1>OEM Vuln Watch</h1>
+      <p class="subtitle">Critical &amp; High severity tracker — IT &amp; OT equipment</p>
+    </div>
+  </div>
+  <button id="refreshBtn" class="scan-btn">
+    <span class="scan-btn-label">Run Scan</span>
+  </button>
+</header>
+
+<!-- Signature element: signal strip showing live severity counts as rack-style indicator lights -->
+<section class="signal-strip" id="signalStrip">
+  <div class="signal-cell" data-metric="total">
+    <span class="signal-count" id="countTotal">0</span>
+    <span class="signal-label">Tracked CVEs</span>
+  </div>
+  <div class="signal-cell severity-critical" data-metric="critical">
+    <span class="led"></span>
+    <span class="signal-count" id="countCritical">0</span>
+    <span class="signal-label">Critical</span>
+  </div>
+  <div class="signal-cell severity-high" data-metric="high">
+    <span class="led"></span>
+    <span class="signal-count" id="countHigh">0</span>
+    <span class="signal-label">High</span>
+  </div>
+  <div class="signal-cell severity-exploited" data-metric="exploited">
+    <span class="led pulse"></span>
+    <span class="signal-count" id="countExploited">0</span>
+    <span class="signal-label">Exploited in the wild</span>
+  </div>
+  <div class="signal-cell timestamp-cell">
+    <span class="signal-label">Last scan</span>
+    <span class="signal-count small" id="lastScan">never</span>
+  </div>
+</section>
+
+<main>
+  <div class="toolbar">
+    <input type="text" id="searchInput" placeholder="Search CVE ID, vendor, or keyword…">
+
+    <select id="categoryFilter">
+      <option value="ALL">All categories</option>
+      <option value="IT">IT</option>
+      <option value="OT">OT / ICS</option>
+    </select>
+
+    <select id="severityFilter">
+      <option value="ALL">All severities</option>
+      <option value="CRITICAL">Critical only</option>
+      <option value="HIGH">High only</option>
+    </select>
+
+    <label class="kev-toggle">
+      <input type="checkbox" id="kevOnly">
+      Exploited in the wild only
+    </label>
+  </div>
+
+  <div id="statusMessage" class="status-message"></div>
+
+  <div class="table-wrap">
+    <table id="vulnTable">
+      <thead>
+        <tr>
+          <th>CVE ID</th>
+          <th>Vendor</th>
+          <th>Category</th>
+          <th>Severity</th>
+          <th>CVSS</th>
+          <th>Published</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody id="vulnTableBody">
+        <!-- rows injected by script.js -->
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<footer>
+  <p>Sources: NVD REST API 2.0 (nvd.nist.gov) &amp; CISA Known Exploited Vulnerabilities catalog (cisa.gov). Data is public and official — refreshed on demand.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
