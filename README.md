@@ -63,7 +63,7 @@ The project follows a basic vulnerability intelligence collection pipeline:
 ### Step 1: Clone the repository
 
 ```bash
-
+https://github.com/guhan77/OEM-VULN-SCRAPER.git
 ```
 
 ### Step 2: Navigate to the project directory
